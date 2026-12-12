@@ -34,6 +34,10 @@
     (when-let* ((path (getenv "PATH")))
       (setq exec-path (append (split-string path ":") (list exec-directory))))))
 
+;; org-roam-ui wants a date-style simple-httpd version and magit-popup has no
+;; version header, so straight warns on every startup despite the deps working.
+(setq straight-check-dependency-versions nil)
+
 (defvar bootstrap-version)
 (let ((bootstrap-file
 	(expand-file-name
