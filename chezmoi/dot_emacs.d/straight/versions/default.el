@@ -87,7 +87,6 @@
  ("spinner" . "fa117f0893788f3fe24673715a6b83bb34d238dd")
  ("straight.el" . "3f727df3870d99e2a383a50393a3b1f9a76e86bc")
  ("terraform-mode" . "01635df3625c0cec2bb4613a6f920b8569d41009")
- ("timeout" . "b1212984709c4b50c509ef6d3bd959951e5dcc91")
  ("tomelr" . "ff34a7d9a68d0f25718a8a4e0fd9c6a73e506cdb")
  ("transient" . "c2f20c45e7c2aee97d7279f287e8a6ad798a2cfd")
  ("treepy.el" . "806c000bd40153d17dfa5709c6d19546d507a416")
