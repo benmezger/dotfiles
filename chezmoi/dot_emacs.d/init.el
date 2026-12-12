@@ -1407,11 +1407,11 @@ since circe-display passes the plist as a single wrapped list."
 	:pass my/irccloud-password)
        ;; bouncer control connection (BouncerServ only, no network)
        ("soju-admin"
-	:nick "seds"
-	:user "seds"
-	:port 6667
-	:host "bouncer-irc"
-	:pass my/irccloud-password)))
+	 :nick "seds"
+	 :user "seds"
+	 :port 6667
+	 :host "bouncer-irc"
+	 :pass my/irccloud-password)))
 
   (defun my/circe-switch-channel ()
     "Switch to an open Circe channel or query buffer via completing-read."
