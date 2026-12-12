@@ -1552,9 +1552,17 @@ since circe-display passes the plist as a single wrapped list."
             (gptel-backend (car choice))
             (gptel-model (cdr choice)))
       (gptel-send arg)))
+  (defun my/gptel-separate-response (_beg end)
+    (save-excursion
+      (goto-char end)
+      (unless (or (eobp) (looking-at-p "\n\n"))
+        (insert (if (eolp) "\n" "\n\n")))))
   (defun my/gptel-fill-response (beg end)
     (when (and (derived-mode-p 'text-mode) (< beg end))
-      (fill-region beg end)))
+      (save-restriction
+        (narrow-to-region beg end)
+        (fill-region (point-min) (point-max)))))
+  (add-hook 'gptel-post-response-functions #'my/gptel-separate-response -20)
   (add-hook 'gptel-post-response-functions #'my/gptel-fill-response -10)
   (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
 
