@@ -3,6 +3,10 @@
 ;; Prevent package.el from loading since we use straight.el.
 (setq package-enable-at-startup nil)
 
+;; Set before straight loads anything: async native-comp starts during init,
+;; before use-package :custom in init.el is applied.
+(setq native-comp-async-report-warnings-errors 'silent)
+
 ;; Suppress UI chrome before the first frame is created so Emacs never
 ;; renders them — avoids a redisplay_internal hit when init.el disables them.
 (push '(tool-bar-lines . 0) default-frame-alist)
