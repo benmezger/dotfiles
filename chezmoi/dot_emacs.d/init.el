@@ -1332,6 +1332,19 @@
   (enable-circe-color-nicks)
   (setq circe-color-nicks-everywhere t)
 
+  (circe-set-display-handler "353" 'circe-display-ignore)
+  (circe-set-display-handler "366" 'circe-display-ignore)
+
+  (defun circe-command-WHO (&optional target)
+    (interactive)
+    (let ((target (if (string-blank-p (or target ""))
+                    circe-chat-target
+                    (string-trim target))))
+      (if (not target)
+        (circe-display-server-message "No target for current buffer")
+        (irc-send-raw (circe-server-process) (concat "WHO " target)))))
+  (defalias 'circe-command-NAMES #'circe-command-WHO)
+
   ;; Right-aligned fixed-width nick column
   (defvar my/circe-nick-column 8
     "Max nick width; nicks longer than this are truncated.")
