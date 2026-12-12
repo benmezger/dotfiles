@@ -1557,8 +1557,21 @@ since circe-display passes the plist as a single wrapped list."
                    :host "api.fastmail.com")))
        ("filesystem"
         :command "npx"
-        :args ("-y" "@modelcontextprotocol/server-filesystem@2.4.1"
-               ,(expand-file-name "~/workspace")))))
+        :args ("-y" "@modelcontextprotocol/server-filesystem@latest"
+               ,(expand-file-name "~/workspace")))
+       ("memory"
+        :command "npx"
+        :args ("-y" "@modelcontextprotocol/server-memory@latest")
+        :env (:MEMORY_FILE_PATH ,(expand-file-name "mcp-memory.jsonl" user-emacs-directory)))
+       ("fetch"
+        :command "uvx"
+        :args ("mcp-server-fetch@latest"))
+       ("git"
+        :command "uvx"
+        :args ("mcp-server-git@latest"))
+       ("time"
+        :command "uvx"
+        :args ("mcp-server-time@latest"))))
   (gptel-mcp-connect nil t))
 
 (use-package git-gutter
