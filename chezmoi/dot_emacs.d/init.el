@@ -1550,12 +1550,11 @@ since circe-display passes the plist as a single wrapped list."
   (require 'gptel-integrations)
   (setq gptel-use-tools t)
   (setq mcp-hub-servers
-    `(("fastmail"
+    '(("fastmail"
         :url "https://api.fastmail.com/mcp"
-        :headers (("Authorization"
-                    . ,(concat "Bearer "
-                         (auth-source-pick-first-password
-                           :host "api.fastmail.com")))))))
+        :token (lambda ()
+                 (auth-source-pick-first-password
+                   :host "api.fastmail.com")))))
   (gptel-mcp-connect nil t))
 
 (use-package git-gutter
