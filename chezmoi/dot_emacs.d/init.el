@@ -1539,6 +1539,7 @@ since circe-display passes the plist as a single wrapped list."
   (gptel-context-highlight-face
     ((t (:background unspecified :foreground unspecified :inherit unspecified))))
   :config
+  (setq gptel-stream nil)
   (defun my/gptel-read-model ()
     (let ((models (cl-loop for (name . backend) in gptel--known-backends
                     nconc (cl-loop for model in (gptel-backend-models backend)
