@@ -1536,6 +1536,28 @@ since circe-display passes the plist as a single wrapped list."
   (gptel-make-gh-copilot "Copilot Individual")
   (gptel-make-gh-copilot "Copilot Business" :host "api.business.githubcopilot.com"))
 
+(use-package gptel-integrations
+  :straight nil
+  :after gptel)
+
+(use-package mcp
+  :straight (:host github :repo "lizqwerscott/mcp.el" :files ("*.el"))
+  :after gptel
+  :general
+  (my/leader-keys
+    "l h" '(mcp-hub :which-key "mcp hub"))
+  :config
+  (require 'gptel-integrations)
+  (setq gptel-use-tools t)
+  (setq mcp-hub-servers
+    `(("fastmail"
+        :url "https://api.fastmail.com/mcp"
+        :headers (("Authorization"
+                    . ,(concat "Bearer "
+                         (auth-source-pick-first-password
+                           :host "api.fastmail.com")))))))
+  (gptel-mcp-connect nil t))
+
 (use-package git-gutter
   :straight t
   :config
