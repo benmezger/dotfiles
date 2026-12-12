@@ -619,6 +619,9 @@
     "n j s" '(org-journal-search-forever :which-key "search all journal")
     "n j r" '(org-journal-search :which-key "search ranged journal"))
   :config
+  ;; org main moved `org-archive-tag' to org-archive.el, but org-cycle/org-fold
+  ;; still reference it without requiring it.
+  (require 'org-archive)
   (setq org-confirm-babel-evaluate nil)
 
   (defun my/org-load-extras ()
