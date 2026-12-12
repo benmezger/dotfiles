@@ -8,5 +8,5 @@ machine codestats.net password {{ onepasswordRead (join "/" (list .onepassword.c
 {{ end -}}
 machine api.openai.com login org-ai password {{ onepasswordRead .onepassword.openai_token }}
 machine irc.libera.chat login seds password {{ onepasswordRead .onepassword.libera_passwd }} port 6667
-machine bnc.irccloud.com login seds password bnc@emacs-{{ .chezmoi.os }}:{{ onepasswordRead .onepassword.irccloud_passwd }} port 6697
+machine bouncer-irc login seds password {{ onepasswordRead .onepassword.soju_passwd }} port 6667
 machine api.fastmail.com login api_token password {{ onepasswordRead .onepassword.fastmail_mcp }}

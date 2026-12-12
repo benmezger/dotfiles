@@ -1294,6 +1294,7 @@
   :general
   (my/leader-keys
     "i c" '(my/irc :which-key "connect to irc")
+    "i a" '(my/irc-admin :which-key "connect to soju admin")
     "i s" '(my/circe-switch-channel :which-key "switch irc channel"))
   :config
   (defun my/fetch-password (&rest params)
@@ -1307,7 +1308,7 @@
         (error "Password not found for %S" params))))
 
   (defun my/irccloud-password (server)
-    (my/fetch-password :user "seds" :host "bnc.irccloud.com" :port 6697))
+    (my/fetch-password :user "seds" :host "bouncer-irc" :port 6667))
 
   (require 'lui-autopaste)
 
@@ -1394,12 +1395,19 @@ since circe-display passes the plist as a single wrapped list."
     circe-format-self-say "{nick} {body}"
     circe-use-cycle-completion t
     circe-network-options
-    '(("irccloud"
+    '(("soju"
 	:nick "seds"
-	:port 6697
-	:use-tls t
-	:host "bnc.irccloud.com"
+	:user "seds/libera"
+	:port 6667
+	:host "bouncer-irc"
 	:channels (:after-auth "#emacs")
+	:pass my/irccloud-password)
+       ;; bouncer control connection (BouncerServ only, no network)
+       ("soju-admin"
+	:nick "seds"
+	:user "seds"
+	:port 6667
+	:host "bouncer-irc"
 	:pass my/irccloud-password)))
 
   (defun my/circe-switch-channel ()
@@ -1417,7 +1425,12 @@ since circe-display passes the plist as a single wrapped list."
   (defun my/irc ()
     "Connect to IRC"
     (interactive)
-    (circe "irccloud"))
+    (circe "soju"))
+
+  (defun my/irc-admin ()
+    "Connect to the soju bouncer for admin work (BouncerServ)"
+    (interactive)
+    (circe "soju-admin"))
 
   )
 
@@ -1556,22 +1569,22 @@ since circe-display passes the plist as a single wrapped list."
                  (auth-source-pick-first-password
                    :host "api.fastmail.com")))
        ("filesystem"
-        :command "npx"
-        :args ("-y" "@modelcontextprotocol/server-filesystem@latest"
-               ,(expand-file-name "~/workspace")))
+         :command "npx"
+         :args ("-y" "@modelcontextprotocol/server-filesystem@latest"
+		 ,(expand-file-name "~/workspace")))
        ("memory"
-        :command "npx"
-        :args ("-y" "@modelcontextprotocol/server-memory@latest")
-        :env (:MEMORY_FILE_PATH ,(expand-file-name "mcp-memory.jsonl" user-emacs-directory)))
+         :command "npx"
+         :args ("-y" "@modelcontextprotocol/server-memory@latest")
+         :env (:MEMORY_FILE_PATH ,(expand-file-name "mcp-memory.jsonl" user-emacs-directory)))
        ("fetch"
-        :command "uvx"
-        :args ("mcp-server-fetch@latest"))
+         :command "uvx"
+         :args ("mcp-server-fetch@latest"))
        ("git"
-        :command "uvx"
-        :args ("mcp-server-git@latest"))
+         :command "uvx"
+         :args ("mcp-server-git@latest"))
        ("time"
-        :command "uvx"
-        :args ("mcp-server-time@latest"))))
+         :command "uvx"
+         :args ("mcp-server-time@latest"))))
   (gptel-mcp-connect nil t))
 
 (use-package git-gutter
