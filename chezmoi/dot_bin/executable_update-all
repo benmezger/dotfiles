@@ -14,33 +14,7 @@ elif [[ -f /etc/arch-release ]]; then
     sudo pacman -Syyu --noconfirm
 fi
 
-echo "Updating Emacs packages"
-emacs --batch \
-    --load $HOME/.emacs.d/early-init.el \
-    --load $HOME/.emacs.d/init.el \
-    --eval "(straight-pull-all)" \
-    --eval "(straight-rebuild-all)" \
-    --eval "(straight-freeze-versions)"
-
-find ~/.emacs.d -name "*.elc" -path "*/org/*" -delete
-rm -f ~/.emacs.d/straight/build/**/*(-@N)
-
-echo "Native-compiling Emacs packages"
-emacs --batch \
-    --eval "(when (fboundp 'native-compile-async)
-              (native-compile-async
-                (list (expand-file-name \"straight/build\" user-emacs-directory))
-                'recursively)
-              (while (or comp-files-queue
-                         (and (fboundp 'comp-async-runnings)
-                              (> (comp-async-runnings) 0)))
-                (sleep-for 1)))"
-
-cp -rf $HOME/.emacs.d/straight/versions/default.el \
-    $(chezmoi source-path)/dot_emacs.d/straight/versions/default.el
-
-echo "Refreshing Emacs env file"
-$HOME/.bin/emacs-refresh-env
+$HOME/.bin/update-emacs
 
 echo "Updating ZSH"
 zsh $HOME/.antidote/antidote update
