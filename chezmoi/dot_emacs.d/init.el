@@ -1526,19 +1526,35 @@ since circe-display passes the plist as a single wrapped list."
   :straight (:host github :repo "karthink/gptel" :nonrecursive t)
   :general
   (my/leader-keys
-    "l s" '(gptel-send :which-key "send")
+    "l s" '(my/gptel-send-with-model :which-key "send (pick model)")
     "l c" '(gptel :which-key "chat")
     "l m" '(gptel-menu :which-key "menu")
     "l a" '(gptel-add :which-key "add buffer to context")
     "l r" '(gptel-rewrite :which-key "rewrite"))
   (general-define-key
     :keymaps 'gptel-mode-map
-    "C-c C-c" 'gptel-send)
+    "C-c C-c" 'my/gptel-send-with-model)
   :custom-face
   ;; do not highlight buffer when adding to context
   (gptel-context-highlight-face
     ((t (:background unspecified :foreground unspecified :inherit unspecified))))
   :config
+  (defun my/gptel-read-model ()
+    (let ((models (cl-loop for (name . backend) in gptel--known-backends
+                    nconc (cl-loop for model in (gptel-backend-models backend)
+                            collect (cons (format "%s:%s" name model)
+                                      (cons backend model))))))
+      (cdr (assoc (completing-read "Model: " models nil t) models))))
+  (defun my/gptel-send-with-model (&optional arg)
+    (interactive "P")
+    (let* ((choice (my/gptel-read-model))
+            (gptel-backend (car choice))
+            (gptel-model (cdr choice)))
+      (gptel-send arg)))
+  (defun my/gptel-fill-response (beg end)
+    (when (and (derived-mode-p 'text-mode) (< beg end))
+      (fill-region beg end)))
+  (add-hook 'gptel-post-response-functions #'my/gptel-fill-response -10)
   (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
 
   (setq gptel-backend (gptel-make-ollama "Lenin Ollama"
