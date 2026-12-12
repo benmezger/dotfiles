@@ -1,6 +1,6 @@
 # from: https://github.com/lpicanco/i3-autodisplay
 displays:
-  - name: DP-0 # bottom
+  - name: DP-2 # bottom
     workspaces: [1]
     randr_extra_options: "--primary --rotate normal --pos 2160x2160"
   - name: HDMI-1 # top
