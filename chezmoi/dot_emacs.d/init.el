@@ -1549,7 +1549,17 @@ since circe-display passes the plist as a single wrapped list."
   (general-define-key
     :keymaps 'gptel-mode-map
     "C-c C-c" 'my/gptel-send-with-model
-    "C-c m" 'my/gptel-set-model)
+    "C-c m" 'my/gptel-set-model
+    "C-c k" 'gptel-abort
+    "C-c p" 'gptel-system-prompt
+    "C-c t" 'gptel-tools
+    "C-c x" 'gptel-context-remove-all
+    "C-c f" 'gptel-context-add-file)
+  (general-define-key
+    :states 'normal
+    :keymaps 'gptel-mode-map
+    "[[" 'gptel-beginning-of-response
+    "]]" 'gptel-end-of-response)
   :custom-face
   ;; do not highlight buffer when adding to context
   (gptel-context-highlight-face
