@@ -1566,7 +1566,8 @@ since circe-display passes the plist as a single wrapped list."
     (let* ((choice (my/gptel-read-model))
             (gptel-backend (car choice))
             (gptel-model (cdr choice)))
-      (gptel-send arg)))
+      (gptel-send arg))
+    (evil-normal-state))
   (defun my/gptel-separate-response (_beg end)
     (save-excursion
       (goto-char end)
