@@ -1073,9 +1073,12 @@
     (message "init.el reloaded"))
 
   (defun my/copy-current-file-path ()
-    "Copy the current buffer's file path to the kill ring."
+    "Copy the current buffer's file path (or Dired file at point) to the kill ring."
     (interactive)
-    (let ((path (buffer-file-name)))
+    (let ((path (or (buffer-file-name)
+                  (when (derived-mode-p 'dired-mode)
+                    (or (dired-get-filename nil t)
+                      (expand-file-name default-directory))))))
       (unless path (user-error "Buffer is not visiting a file"))
       (kill-new path)
       (message "%s" path)))
