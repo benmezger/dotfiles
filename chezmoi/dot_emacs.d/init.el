@@ -1412,7 +1412,7 @@ since circe-display passes the plist as a single wrapped list."
     circe-network-options
     '(("soju"
 	:nick "seds"
-	:user "seds/libera"
+	:user "seds/libera@emacs"
 	:port 6667
 	:host "bouncer-irc"
 	:channels (:after-auth "#emacs")
