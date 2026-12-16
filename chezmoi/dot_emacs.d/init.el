@@ -1548,7 +1548,8 @@ since circe-display passes the plist as a single wrapped list."
     "l r" '(gptel-rewrite :which-key "rewrite"))
   (general-define-key
     :keymaps 'gptel-mode-map
-    "C-c C-c" 'my/gptel-send-with-model)
+    "C-c C-c" 'my/gptel-send-with-model
+    "C-c m" 'my/gptel-set-model)
   :custom-face
   ;; do not highlight buffer when adding to context
   (gptel-context-highlight-face
@@ -1561,6 +1562,14 @@ since circe-display passes the plist as a single wrapped list."
                             collect (cons (format "%s:%s" name model)
                                       (cons backend model))))))
       (cdr (assoc (completing-read "Model: " models nil t) models))))
+
+  (defun my/gptel-set-model ()
+    (interactive)
+    (let ((choice (my/gptel-read-model)))
+      (setq-local gptel-backend (car choice)
+        gptel-model (cdr choice))
+      (force-mode-line-update)))
+
   (defun my/gptel-send-with-model (&optional arg)
     (interactive "P")
     (let* ((choice (my/gptel-read-model))
