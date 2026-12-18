@@ -910,6 +910,8 @@
   (display-line-numbers-type t)
   (gc-cons-threshold 100000000)              ; 100 mb
   (backup-directory-alist `(("." . ,(expand-file-name "saves/backups/" user-emacs-directory))))
+  ;; Renaming fails for root-owned files opened via /sudo:: since the backup dir is local.
+  (backup-by-copying t)
   (auto-save-file-name-transforms `((".*" ,(expand-file-name "saves/auto-saves/" user-emacs-directory) t)))
   (custom-file (locate-user-emacs-file "custom.el"))
   (uniquify-buffer-name-style 'forward)
