@@ -987,7 +987,7 @@
   (defun my/start-emacs-server ()
     (unless noninteractive
       (require 'server)
-      (unless server-process
+      (unless (eq (server-running-p) t)
         (server-start))))
 
   (defun my/enable-global-modes ()
