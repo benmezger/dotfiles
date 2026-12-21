@@ -48,7 +48,10 @@
   me the commands to run instead, after checking that no local commit
   is missing on the remote (compare by patch, not SHA).
 - Make changes in a new git worktree (`git worktree add`), not on the
-  current branch or working tree, unless I say otherwise.
+  current branch or working tree, unless I say otherwise. Create it at
+  `./<repo>-<branch>`, branched from the default branch unless I name
+  another base. When done, give me the worktree path and branch name.
+  Never remove worktrees; I clean them up.
 - Unset `GITHUB_TOKEN` in the same command as `gh`:
   `unset GITHUB_TOKEN; gh ...`.
 
