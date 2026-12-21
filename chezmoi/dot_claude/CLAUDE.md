@@ -47,6 +47,8 @@
   rebase, force-push, branch -f, checkout/switch, stash, revert. Give
   me the commands to run instead, after checking that no local commit
   is missing on the remote (compare by patch, not SHA).
+- Make changes in a new git worktree (`git worktree add`), not on the
+  current branch or working tree, unless I say otherwise.
 - Unset `GITHUB_TOKEN` in the same command as `gh`:
   `unset GITHUB_TOKEN; gh ...`.
 
