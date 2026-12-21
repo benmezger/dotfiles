@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '\"\\(.session_id) | \\(now | strftime(\"%Y-%m-%d %H:%M\"))\"' >> .claude-sessions.log"
+            "command": "input=$(cat); log=\"$CLAUDE_PROJECT_DIR/.claude-sessions.log\"; session=$(jq -r .session_id <<<\"$input\"); title=$(jq -r 'select(.type==\"ai-title\").aiTitle' \"$(jq -r .transcript_path <<<\"$input\")\" 2>/dev/null | tail -1); { [ -f \"$log\" ] && grep -vF \"| $session |\" \"$log\"; jq -r --arg title \"$title\" '\"\\(now|strflocaltime(\"%Y-%m-%d %H:%M\")) | \\(.session_id) | \\(.reason) | \\($title)\"' <<<\"$input\"; } > \"$log.tmp\" && mv \"$log.tmp\" \"$log\""
           }
         ]
       }
