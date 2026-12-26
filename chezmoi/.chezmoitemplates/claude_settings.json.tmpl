@@ -17,19 +17,16 @@
     "pr": ""
   },
   "permissions": {
+    "allow": [
+      "Bash(chezmoi diff:*)"
+    ],
     "deny": [
       "Bash(git push:*)",
-      "Bash(git commit:*)",
-      "Bash(git reset:*)",
+      "Bash(git reset --hard:*)",
       "Bash(git clean:*)",
-      "Bash(git checkout:*)",
-      "Bash(git switch:*)",
-      "Bash(git stash:*)",
-      "Bash(git revert:*)",
       "Bash(git branch -D:*)",
       "Bash(git branch -f:*)",
       "Bash(git rebase:*)",
-      "Bash(git worktree remove:*)",
       "Bash(rm -rf:*)",
       "Bash(rm -r:*)",
       "Bash(sudo:*)",
@@ -38,19 +35,26 @@
       "Bash(dd:*)",
       "Bash(mkfs:*)",
       "Bash(npm publish:*)",
+      "Bash(op:*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git reset:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git stash:*)",
+      "Bash(git revert:*)",
+      "Bash(git worktree remove:*)",
       "Bash(pip install:*)",
       "Bash(curl:*)",
       "Bash(wget:*)",
-      "Bash(op:*)",
       "Bash(chezmoi cat:*)",
       "Bash(chezmoi execute-template:*)",
-      "Read(~/.ssh/**)",
-      "Read(~/.aws/**)",
-      "Read(~/.gnupg/**)",
       "Read(./.env)",
-      "Read(./.env.*)"
-    ],
-    "ask": [
+      "Read(./.env.*)",
       "Bash(uv add:*)",
       "Bash(poetry add:*)",
       "Bash(npm install:*)",
