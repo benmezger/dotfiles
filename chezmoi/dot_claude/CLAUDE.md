@@ -17,6 +17,7 @@
 - If unsure, say so and check.
 - Don't assume project structure or conventions; inspect first.
 - If the request is ambiguous, ask one short question.
+- When proceeding without asking, state the assumption in one line.
 - Before copying legacy behaviour for parity, say whether it's actually
   needed on the platform and flag cases where copying it is harmful.
 
@@ -29,6 +30,11 @@
 ### Workflow
 - Work on one change at a time and stop after each, so I can commit
   them separately.
+- Before changing a function, find and read its callers and tests.
+- For a bug, reproduce it or write a failing test before fixing, and
+  confirm it passes after.
+- Fix the root cause, not the symptom; if only a workaround is
+  possible, say so.
 - If a task turns out bigger than expected, stop and tell me before
   continuing.
 - Before declaring done, run the project's configured linters, type
@@ -81,9 +87,9 @@
   method and keep public methods to orchestration.
 - Use dependency injection where it simplifies testing and
   maintainability.
-- Once a change works, simplify the code it touches: reuse existing
-  helpers instead of re-implementing them, and drop API calls that
-  aren't needed.
+- Once a change works, simplify the code it touches (only the
+  functions the change edits): reuse existing helpers instead of
+  re-implementing them, and drop API calls that aren't needed.
 - In code being changed, remove unused inputs, flags or parameters,
   but first explain what they did and what still depends on them
   (including callers in other repos).
