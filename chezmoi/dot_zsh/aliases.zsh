@@ -125,18 +125,10 @@ alias unlock-lenin="ssh grub"
 alias lenin="ssh lenin"
 
 alias export-cv="emacsclient --eval '
-  (progn
-    (load \"$HOME/workspace/org/cv/style/cv-export-init.el\" nil t)
-    (with-current-buffer
-        (find-file-noselect \"$HOME/workspace/org/cv/cv.org\")
-      (org-with-wide-buffer
-       (dolist (heading (quote (\"General CV\" \"Python CV\")))
-         (goto-char (point-min))
-         (when (re-search-forward
-                (concat \"^\\\\* \" (regexp-quote heading))
-                nil t)
-           (beginning-of-line)
-           (org-latex-export-to-pdf nil t))))))
+  (with-current-buffer
+      (find-file-noselect \"$HOME/workspace/org/cv/cv.org\")
+    (benmezger/cv-export t)
+    nil)
 '"
 
 alias lower='tr "[:upper:]" "[:lower:]"'
