@@ -69,6 +69,13 @@
 - Separate logical blocks with a blank line: after a loop or `if`
   block, between setup, work and return, and wherever the context
   changes. Don't pack unrelated statements together.
+- Name intermediate values when it aids readability; don't inline
+  everything into one expression.
+- Descriptive names that say what a thing is; no abbreviations or
+  single letters except loop indices and well-known ones (`i`, `df`).
+- Named constants instead of bare literals for thresholds, timeouts
+  and config keys.
+- Keep logic in pure functions; push I/O and mutation to the edges.
 - Single responsibility: functions and methods do one thing. When
   merging or restructuring classes, give each concern its own private
   method and keep public methods to orchestration.
