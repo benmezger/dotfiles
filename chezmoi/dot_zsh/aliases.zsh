@@ -124,12 +124,33 @@ alias resurrect-lenin="wakeonlan e8:9c:25:38:4e:a0"
 alias unlock-lenin="ssh grub"
 alias lenin="ssh lenin"
 
-alias export-cv="emacsclient --eval '
-  (with-current-buffer
-      (find-file-noselect \"$HOME/workspace/org/cv/cv.org\")
-    (benmezger/cv-export t)
-    nil)
-'"
+export-cv() {
+  local pids pid marker
+
+  marker=$(mktemp) || return 1
+
+  # Prints the PIDs of the async export processes, so the shell waits instead of Emacs
+  pids=$(emacsclient --eval "
+    (with-current-buffer
+        (find-file-noselect \"$HOME/workspace/org/cv/cv.org\")
+      (benmezger/cv-export)
+      (mapconcat (lambda (process) (number-to-string (process-id process)))
+                 (seq-filter (lambda (process)
+                               (and (string-prefix-p \"org-export-process\" (process-name process))
+                                    (process-live-p process)))
+                             (process-list))
+                 \" \"))
+  ") || { rm -f "$marker"; return 1; }
+
+  for pid in ${(z)${pids//\"/}}; do
+    while kill -0 "$pid" 2>/dev/null; do
+      sleep 0.2
+    done
+  done
+
+  find "$HOME/workspace/org/cv/out" -type f -newer "$marker" | sort
+  rm -f "$marker"
+}
 
 alias lower='tr "[:upper:]" "[:lower:]"'
 alias upper='tr "[:lower:]" "[:upper:]"'
