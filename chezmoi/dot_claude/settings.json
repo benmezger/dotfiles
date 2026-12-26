@@ -10,11 +10,17 @@
   "permissions": {
     "deny": [
       "Bash(git push:*)",
-      "Bash(git reset --hard:*)",
+      "Bash(git commit:*)",
+      "Bash(git reset:*)",
       "Bash(git clean:*)",
-      "Bash(git checkout -- :*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git stash:*)",
+      "Bash(git revert:*)",
       "Bash(git branch -D:*)",
+      "Bash(git branch -f:*)",
       "Bash(git rebase:*)",
+      "Bash(git worktree remove:*)",
       "Bash(rm -rf:*)",
       "Bash(rm -r:*)",
       "Bash(sudo:*)",
@@ -25,10 +31,39 @@
       "Bash(npm publish:*)",
       "Bash(pip install:*)",
       "Bash(curl:*)",
-      "Bash(wget:*)"
+      "Bash(wget:*)",
+      "Bash(op:*)",
+      "Bash(chezmoi cat:*)",
+      "Bash(chezmoi execute-template:*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ],
+    "ask": [
+      "Bash(uv add:*)",
+      "Bash(poetry add:*)",
+      "Bash(npm install:*)",
+      "Bash(brew install:*)",
+      "Bash(chezmoi apply:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh api:*)"
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/block-dangerous.sh"
+          }
+        ]
+      }
+    ],
     "SessionEnd": [
       {
         "hooks": [
