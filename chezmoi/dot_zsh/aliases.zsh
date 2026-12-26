@@ -125,14 +125,21 @@ alias unlock-lenin="ssh grub"
 alias lenin="ssh lenin"
 
 export-cv() {
-  local pids pid marker
+  local cv_dir="$HOME/workspace/org/cv"
+  local upload=0 pids pid marker generated html
+
+  case "$1" in
+    "") ;;
+    --upload) upload=1 ;;
+    *) echo "usage: export-cv [--upload]" >&2; return 2 ;;
+  esac
 
   marker=$(mktemp) || return 1
 
   # Prints the PIDs of the async export processes, so the shell waits instead of Emacs
   pids=$(emacsclient --eval "
     (with-current-buffer
-        (find-file-noselect \"$HOME/workspace/org/cv/cv.org\")
+        (find-file-noselect \"$cv_dir/cv.org\")
       (benmezger/cv-export)
       (mapconcat (lambda (process) (number-to-string (process-id process)))
                  (seq-filter (lambda (process)
@@ -148,8 +155,21 @@ export-cv() {
     done
   done
 
-  find "$HOME/workspace/org/cv/out" -type f -newer "$marker" | sort
+  generated=$(find "$cv_dir/out" -type f -newer "$marker" | sort)
   rm -f "$marker"
+  print -r -- "$generated"
+
+  (( upload )) || return 0
+
+  # Never upload a stale HTML file left over from a failed export
+  for html in "$cv_dir"/out/*_cv.html(N); do
+    if [[ $'\n'$generated$'\n' != *$'\n'"$html"$'\n'* ]]; then
+      echo "export-cv: ${html:t} was not regenerated, not uploading" >&2
+      return 1
+    fi
+  done
+
+  "$cv_dir/scripts/upload.sh"
 }
 
 alias lower='tr "[:upper:]" "[:lower:]"'
