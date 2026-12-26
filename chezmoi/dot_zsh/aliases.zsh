@@ -126,7 +126,7 @@ alias lenin="ssh lenin"
 
 alias export-cv="emacsclient --eval '
   (progn
-    (load \"$HOME/workspace/org/cv/cv-export-init.el\" nil t)
+    (load \"$HOME/workspace/org/cv/style/cv-export-init.el\" nil t)
     (with-current-buffer
         (find-file-noselect \"$HOME/workspace/org/cv/cv.org\")
       (org-with-wide-buffer
