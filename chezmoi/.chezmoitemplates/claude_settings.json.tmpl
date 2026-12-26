@@ -1,8 +1,17 @@
 {
+{{- if .claude_work }}
+  "apiKeyHelper": "{{ onepasswordRead (join "/" (list .onepassword.work_env "claude_api_key_helper_command")) }}",
+{{- end }}
   "theme": "auto",
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": true
   },
+{{- if .claude_work }}
+  "env": {
+    "ANTHROPIC_BASE_URL": "{{ onepasswordRead (join "/" (list .onepassword.work_env "claude_anthropic_base_url")) }}",
+    "CLAUDE_CODE_API_KEY_HELPER_TTL_MS": "3600000"
+  },
+{{- end }}
   "attribution": {
     "commit": "",
     "pr": ""
