@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 
-if [[ "$(uname)" != "Linux" ]]; then
-    exit 0
-fi
-
 # Sets sane Linux defaults
 
 isavailable() {

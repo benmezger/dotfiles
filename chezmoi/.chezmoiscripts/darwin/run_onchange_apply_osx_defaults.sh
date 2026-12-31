@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 
-if [[ "$(uname)" != "Darwin" ]]; then
-    exit 0
-fi
-
 # Sets sane OSX defaults
 
 # Close System Preferences to prevent conflicts
