@@ -1,29 +1,35 @@
 [".config/base16-shell"]
     type = "archive"
+    refreshPeriod = "168h"
     url = "https://github.com/chriskempson/base16-shell/archive/refs/heads/master.zip"
     stripComponents = 1
 
 [".tmux/plugins/tpm"]
     type = "archive"
+    refreshPeriod = "168h"
     url = "https://github.com/tmux-plugins/tpm/archive/refs/heads/master.zip"
     stripComponents = 1
 
 [".bin/notmuch-extract-patch"]
     type = "file"
+    refreshPeriod = "168h"
     url = "https://raw.githubusercontent.com/aaptel/notmuch-extract-patch/master/notmuch-extract-patch"
 
 [".bin/rofi-power"]
     type = "file"
     executable = true
+    refreshPeriod = "168h"
     url = "https://raw.githubusercontent.com/jluttine/rofi-power-menu/master/rofi-power-menu"
 
 [".zsh/fzf-theme.zsh"]
     type = "file"
+    refreshPeriod = "168h"
     url = "https://raw.githubusercontent.com/fnune/base16-fzf/master/bash/base16-gruvbox-dark-hard.config"
 
 [".bin/speedtest.py"]
     type = "file"
     executable = true
+    refreshPeriod = "168h"
     url = "https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py"
 
 {{- if eq .chezmoi.os "linux" }}
