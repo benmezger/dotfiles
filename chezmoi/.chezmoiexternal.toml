@@ -15,12 +15,6 @@
     refreshPeriod = "168h"
     url = "https://raw.githubusercontent.com/aaptel/notmuch-extract-patch/master/notmuch-extract-patch"
 
-[".bin/rofi-power"]
-    type = "file"
-    executable = true
-    refreshPeriod = "168h"
-    url = "https://raw.githubusercontent.com/jluttine/rofi-power-menu/master/rofi-power-menu"
-
 [".zsh/fzf-theme.zsh"]
     type = "file"
     refreshPeriod = "168h"
@@ -33,6 +27,12 @@
     url = "https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py"
 
 {{- if eq .chezmoi.os "linux" }}
+[".bin/rofi-power"]
+    type = "file"
+    executable = true
+    refreshPeriod = "168h"
+    url = "https://raw.githubusercontent.com/jluttine/rofi-power-menu/master/rofi-power-menu"
+
 [".bin/i3-autodisplay"]
     type = "file"
     executable = true
