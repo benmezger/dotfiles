@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+# straight/versions/default.el hash: {{ include "dot_emacs.d/straight/versions/default.el" | sha256sum }}
+
+setopt ERR_EXIT NO_UNSET PIPE_FAIL
+
+echo "Thawing Emacs packages to lockfile versions"
+emacs --batch \
+    --load $HOME/.emacs.d/early-init.el \
+    --load $HOME/.emacs.d/init.el \
+    --eval "(straight-thaw-versions)"
