@@ -2,10 +2,10 @@
 displays:
   - name: DP-2 # bottom
     workspaces: [1]
-    randr_extra_options: "--primary --rotate normal --pos 2160x2160"
-  - name: HDMI-1 # top
+    randr_extra_options: "--primary --rotate normal --pos 2160x1680"
+  - name: HDMI-1 # right vertical
     workspaces: [11]
-    randr_extra_options: "--pos 0x0 --rotate normal --pos 2160x0"
+    randr_extra_options: "--pos 6000x0 --rotate right"
   - name: HDMI-0 # left vertical
     workspaces: [20]
-    randr_extra_options: "--pos 0x480 --rotate right"
+    randr_extra_options: "--pos 0x0 --rotate right"
