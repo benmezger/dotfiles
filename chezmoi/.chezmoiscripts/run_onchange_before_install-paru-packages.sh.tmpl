@@ -1,0 +1,9 @@
+{{- if and (not .minimal) (eq .chezmoi.os "linux") (lookPath "paru") -}}
+#!/usr/bin/env sh
+# Aurfile hash: {{ include ".packages/Aurfile" | sha256sum }}
+
+set -eu
+
+echo "Installing Aurfile packages"
+paru -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir ".packages/Aurfile" | quote }}
+{{- end }}
