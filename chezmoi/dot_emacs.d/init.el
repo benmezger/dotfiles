@@ -657,6 +657,16 @@
     'org-babel-load-languages
     '((shell . t) (python . t) (go . t) (gnuplot . t) (C . t)))
 
+  (with-eval-after-load 'ox-publish
+    (add-to-list 'org-publish-project-alist
+      `("social"
+         :base-directory ,(concat org-directory "refs/")
+         :base-extension "org"
+         :exclude ".*"
+         :include ("social.org")
+         :publishing-directory "~/workspace/blog/static/"
+         :publishing-function org-publish-attachment)))
+
   (setq org-agenda-files
     (list (concat org-directory "work/ah.org.gpg")
       (concat org-directory "refs/todos.org.gpg")
