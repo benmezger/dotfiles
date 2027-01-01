@@ -847,7 +847,10 @@
   ;; sharing the git root.
   (project-vc-extra-root-markers '("pyrightconfig.json" ".venv"))
   :config
-  (setq project-switch-commands 'project-find-file)
+  (setq project-switch-commands '((project-find-file "Find file" ?f)
+                                  (magit-project-status "Magit" ?m)
+                                  (my/consult-rg-project "Ripgrep" ?g)
+                                  (project-eshell "Eshell" ?e)))
   (dolist (proj '("~/workspace/dotfiles/"
                    "~/workspace/terraform/"
                    "~/workspace/blog/"
@@ -862,7 +865,10 @@
   (defun my/consult-rg-project ()
     "Run consult-ripgrep from the current project root."
     (interactive)
-    (consult-ripgrep (project-root (project-current t)))))
+    ;; consult-customize looks options up by this-command, which is
+    ;; project-switch-project when called from its dispatch menu.
+    (let ((this-command #'consult-ripgrep))
+      (consult-ripgrep (project-root (project-current t))))))
 
 (use-package emacs
   :ensure nil
