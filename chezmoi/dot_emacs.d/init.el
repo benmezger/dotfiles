@@ -634,6 +634,16 @@
     (org-babel-do-load-languages 'org-babel-load-languages '((verb . t))))
   (add-hook 'org-mode-hook #'my/org-load-extras)
 
+  (defun my/org-email-link-export (path _description _backend info)
+    "Export email: links as the blog's obfuscating shortcode for Hugo."
+    ;; ox-hugo passes 'md as BACKEND, so check the real one in INFO.
+    (when (org-export-derived-backend-p (plist-get info :back-end) 'hugo)
+      (format "{{< email address=\"%s\" >}}" path)))
+  (org-link-set-parameters
+    "email"
+    :follow (lambda (path _) (browse-url (concat "mailto:" path)))
+    :export #'my/org-email-link-export)
+
   (org-babel-do-load-languages
     'org-babel-load-languages
     '((shell . t) (python . t) (go . t) (gnuplot . t) (C . t)))
