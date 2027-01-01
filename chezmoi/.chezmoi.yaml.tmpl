@@ -1,68 +1,22 @@
-{{- $minimal := false -}}
-{{- $headless := false -}}
-{{- $secrets := true -}}
-{{- $workconf := false -}}
-{{- $laptop_mode := false -}}
-
-{{- if (env "SECRETS_OFF") -}}
-{{- $secrets = false -}}
-{{- end -}}
-
-{{- if (env "DOTFILES_MINIMAL") -}}
-{{- $minimal = true -}}
-{{- $secrets = false -}}
-{{- end }}
-
-{{- if (env "WORKCONF") -}}
-{{- $workconf = true -}}
-{{- end -}}
-
-{{- if (env "LAPTOP_MODE") -}}
-{{- $laptop_mode = true -}}
-{{- end }}
-
-{{- $name := "Ben Mezger" -}}
-{{- $email := "me@benmezger.nl" -}}
-{{- $hostname := "seds" -}}
-{{- $gpg_keyid := "0x7357E344D6C3C795" -}}
-{{- $github_user := "benmezger" -}}
-{{- $maildir := "mail" -}}
-
-{{- $personal_smtp_host := "smtp.fastmail.com" -}}
-{{- $personal_smtp_port := 587 -}}
-{{- $personal_imap_host := "imap.fastmail.com" -}}
-{{- $personal_imap_port := 993 -}}
-
-{{- if (env "ASK") }}
-{{- $minimal = promptBool "minimal" -}}
-{{- $laptop_mode = promptBool "laptop mode" -}}
-
-{{- if $minimal -}}
-{{- $secrets = false -}}
-{{- else }}
-{{- $secrets = promptBool "secrets" -}}
-{{- end }}
-
-{{- $name := promptString "full name" -}}
-{{- $email := promptString "personal email" -}}
-{{- $maildir := promptString "maildir" -}}
-{{- $hostname := promptString "computer hostname" -}}
-{{- $gpg_keyid := promptString "PGP key id" -}}
-{{- $github_user := promptString "github username" -}}
-
+{{- $minimal := promptBoolOnce . "minimal" "minimal" false -}}
+{{- $secrets := false -}}
 {{- if not $minimal -}}
-{{- $personal_smtp_host := promptString "personal email's smtp host" -}}
-{{- $personal_smtp_port := promptInt "personal email's smtp port" -}}
-{{- $personal_imap_host := promptString "personal email's imap host" -}}
-{{- $personal_imap_port := promptInt "personal email's imap port" -}}
+{{- $secrets = promptBoolOnce . "secrets" "secrets" true -}}
 {{- end -}}
-{{- end -}}
+{{- $workconf := promptBoolOnce . "workconf" "workconf" false -}}
+{{- $laptop_mode := promptBoolOnce . "laptop_mode" "laptop_mode" false -}}
+
+{{- $name := promptStringOnce . "name" "name" "Ben Mezger" -}}
+{{- $email := promptStringOnce . "email" "email" "me@benmezger.nl" -}}
+{{- $maildir := promptStringOnce . "maildir" "maildir" (joinPath .chezmoi.homeDir "mail") -}}
+{{- $hostname := promptStringOnce . "hostname" "hostname" "seds" -}}
+{{- $gpg_keyid := promptStringOnce . "gpg_keyid" "gpg_keyid" "0x7357E344D6C3C795" -}}
+{{- $github_user := promptStringOnce . "github_user" "github_user" "benmezger" -}}
 
 sourceDir: {{ .chezmoi.workingTree }}
 
 data:
   secrets: {{ $secrets }}
-  headless: {{ $headless }}
   minimal: {{ $minimal }}
   laptop_mode: {{ $laptop_mode }}
   email: {{ $email }}
@@ -71,12 +25,12 @@ data:
   gpg_keyid: "{{ $gpg_keyid }}"
   github_user: {{ $github_user }}
   workconf: {{ $workconf }}
-  maildir: {{ joinPath (printf "%v" .chezmoi.homeDir) $maildir }}
+  maildir: {{ $maildir }}
 {{- if not $minimal }}
-  smtp_host: {{ $personal_smtp_host }}
-  smtp_port: {{ $personal_smtp_port }}
-  imap_host: {{ $personal_imap_host }}
-  imap_port: {{ $personal_imap_port }}
+  smtp_host: {{ promptStringOnce . "smtp_host" "smtp_host" "smtp.fastmail.com" }}
+  smtp_port: {{ promptIntOnce . "smtp_port" "smtp_port" 587 }}
+  imap_host: {{ promptStringOnce . "imap_host" "imap_host" "imap.fastmail.com" }}
+  imap_port: {{ promptIntOnce . "imap_port" "imap_port" 993 }}
 {{- end }}
 {{- if $secrets }}
   onepassword:

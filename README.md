@@ -13,13 +13,13 @@ directory.
 ## Installation
 
 **⚠️ Note:** _If you're not me, you won't have access to my 1Password
-account. To prevent chezmoi from applying files with secrets, set the
-`SECRETS_OFF=1` environment variable. If you do not use this flag,
-chezmoi will fail when attempting to connect to my 1Password account
-¯\\\_(ツ)\_/¯._
+account. To prevent chezmoi from applying files with secrets, answer
+`false` to the `secrets` prompt, or pass `--promptBool secrets=false`.
+Otherwise chezmoi will fail when attempting to connect to my 1Password
+account ¯\\\_(ツ)\_/¯._
 
 ```shell
-SECRETS_OFF=1 chezmoi init https://github.com/benmezger/dotfiles.git -S ~/dotfiles
+chezmoi init --promptBool secrets=false https://github.com/benmezger/dotfiles.git -S ~/dotfiles
 ```
 
 I recommend using my `.dotfiles` as a reference rather than applying
@@ -34,23 +34,20 @@ Use `chezmoi` to apply the dotfiles:
 chezmoi apply -v
 ```
 
-## Environment Variables
+## Configuration
 
-The following environment variables can be used to configure `chezmoi`
-during initialization and when applying changes:
+`chezmoi init` prompts once for each setting and stores the answer in
+`~/.config/chezmoi/chezmoi.yaml` and later runs reuse it:
 
-- `ASK`: Set to `1` to enable prompts in `chezmoi`.
-- `SECRETS_OFF`: Set to `1` to disable 1Password integration (uses my
-  personal secrets defined in `.chezmoi.yaml`).
-- `DOTFILES_MINIMAL`: Set to `1` to install the minimal version of the
-  dotfiles.
-- `WORKCONF`: Set to `1` to enable work-related configurations (e.g.,
-  work email, etc.).
-- `LAPTOP_MODE`: Set to `1` when running on a laptop and not desktop.
+- `minimal`: install the minimal version of the dotfiles (implies
+  `secrets=false`).
+- `secrets`: enable 1Password integration.
+- `workconf`: enable work-related configurations (e.g., work email).
+- `laptop_mode`: running on a laptop and not a desktop.
 
-For example, run `ASK=1 chezmoi apply` to enable prompts or
-`DOTFILES_MINIMAL=1 chezmoi apply` to generate the minimal
-configuration.
+Answers can be given up front, e.g. `chezmoi init --promptBool
+minimal=true`. To change a stored answer, run `chezmoi init --prompt`
+or edit `~/.config/chezmoi/chezmoi.yaml`.
 
 ## Troubleshooting
 
