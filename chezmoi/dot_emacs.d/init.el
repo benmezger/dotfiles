@@ -834,7 +834,7 @@
   :hook (find-file . my/project-remember-current)
   :general
   (my/leader-keys
-    "p p" '(project-switch-project :which-key "switch project")
+    "p p" '(my/project-switch-in-tab :which-key "switch project")
     "p f" '(project-find-file :which-key "find file")
     "p k" '(project-kill-buffers :which-key "kill buffers")
     "p c" '(project-compile :which-key "compile project")
@@ -857,6 +857,15 @@
                    "~/workspace/org/"
                    "~/workspace/org/refs/"))
     (project-remember-project (list 'vc 'Git proj)))
+
+  (defun my/project-switch-in-tab (dir)
+    "Switch to the tab for project DIR, creating it on first visit."
+    (interactive (list (funcall project-prompter)))
+    (let* ((name (file-name-nondirectory (directory-file-name dir)))
+           (tab-exists (tab-bar--tab-index-by-name name)))
+      (tab-bar-switch-to-tab name)
+      (unless tab-exists
+        (project-switch-project dir))))
 
   (defun my/project-remember-current ()
     (when-let* ((proj (project-current)))
@@ -1711,3 +1720,19 @@ since circe-display passes the plist as a single wrapped list."
   :defer t
   :config
   (winner-mode 1))
+
+(use-package tab-bar
+  :ensure nil
+  :demand t
+  :requires general
+  :custom
+  (tab-bar-show 1)
+  (tab-bar-close-button-show nil)
+  (tab-bar-new-button-show nil)
+  :general
+  (my/leader-keys
+    "TAB"     '(:ignore t :which-key "tabs")
+    "TAB TAB" '(tab-bar-switch-to-tab :which-key "switch tab")
+    "TAB d"   '(tab-bar-close-tab :which-key "close tab"))
+  :config
+  (tab-bar-mode 1))
