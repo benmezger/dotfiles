@@ -961,17 +961,17 @@
     (global-set-key (kbd "s-w") #'my/close-frame))
 
   (defun my/open-dotfiles ()
-    "Open dotfiles directory in dired."
-    (interactive) (dired "~/workspace/dotfiles/"))
+    "Open dotfiles repository in magit."
+    (interactive) (magit-status "~/workspace/dotfiles/"))
   (defun my/open-terraform ()
-    "Open terraform directory in dired."
-    (interactive) (dired "~/workspace/terraform/"))
+    "Open terraform repository in magit."
+    (interactive) (magit-status "~/workspace/terraform/"))
   (defun my/open-blog ()
-    "Open blog directory in dired."
-    (interactive) (dired "~/workspace/blog/"))
+    "Open blog repository in magit."
+    (interactive) (magit-status "~/workspace/blog/"))
   (defun my/open-org ()
-    "Open org directory in dired."
-    (interactive) (dired "~/workspace/org/"))
+    "Open org repository in magit."
+    (interactive) (magit-status "~/workspace/org/"))
   (defun my/find-file ()
     "Find file in project if in one, otherwise prompt globally."
     (interactive)
