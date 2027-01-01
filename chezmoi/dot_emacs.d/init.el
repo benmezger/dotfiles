@@ -261,7 +261,7 @@
   (magit-refresh-status-buffer nil)
   (git-commit-summary-max-length 50)
   (magit-repository-directories '(("~/workspace/" . 1)
-                                  ("~/workspace/ah/" . 2)))
+                                   ("~/workspace/ah/" . 2)))
   :config
   (remove-hook 'server-switch-hook 'magit-commit-diff)
   (remove-hook 'with-editor-filter-visit-hook 'magit-commit-diff)
@@ -858,9 +858,9 @@
   (project-vc-extra-root-markers '("pyrightconfig.json" ".venv"))
   :config
   (setq project-switch-commands '((project-find-file "Find file" ?f)
-                                  (magit-project-status "Magit" ?m)
-                                  (my/consult-rg-project "Ripgrep" ?g)
-                                  (project-eshell "Eshell" ?e)))
+                                   (magit-project-status "Magit" ?m)
+                                   (my/consult-rg-project "Ripgrep" ?g)
+                                   (project-eshell "Eshell" ?e)))
   (dolist (proj '("~/workspace/dotfiles/"
                    "~/workspace/terraform/"
                    "~/workspace/blog/"
@@ -872,7 +872,7 @@
     "Switch to the tab for project DIR, creating it on first visit."
     (interactive (list (funcall project-prompter)))
     (let* ((name (file-name-nondirectory (directory-file-name dir)))
-           (tab-exists (tab-bar--tab-index-by-name name)))
+            (tab-exists (tab-bar--tab-index-by-name name)))
       (tab-bar-switch-to-tab name)
       (unless tab-exists
         (project-switch-project dir))))
