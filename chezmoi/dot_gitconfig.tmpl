@@ -81,7 +81,8 @@
 [diff "zip"]
     textconv = unzip -v
 [diff "pdf"]
-    textconv = mdls
+    textconv = sh -c 'pdftotext -layout "$0" -'
+    cachetextconv = true
 [diff "bin"]
     textconv = hexdump -v -C
 [diff "gpg"]
