@@ -18,6 +18,7 @@ rm -f ~/.emacs.d/straight/build/**/*(-@N)
 echo "Native-compiling Emacs packages"
 emacs --batch \
     --eval "(when (fboundp 'native-compile-async)
+              (setq native-comp-async-jobs-number (num-processors))
               (native-compile-async
                 (list (expand-file-name \"straight/build\" user-emacs-directory))
                 'recursively)
