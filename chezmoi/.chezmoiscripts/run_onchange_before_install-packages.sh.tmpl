@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-{{- if not .minimal -}}
+{{ if not .minimal -}}
 {{- if eq .chezmoi.os "darwin" -}}
 # Brewfile hash: {{ include ".packages/Brewfile" | sha256sum }}
 # workconf: {{ .workconf }}

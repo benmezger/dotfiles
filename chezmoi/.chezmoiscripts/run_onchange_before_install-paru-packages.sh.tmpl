@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-{{- if and (not .minimal) (eq .chezmoi.os "linux") (lookPath "paru") -}}
+{{ if and (not .minimal) (eq .chezmoi.os "linux") (lookPath "paru") -}}
 # Aurfile hash: {{ include ".packages/Aurfile" | sha256sum }}
 
 set -eu
