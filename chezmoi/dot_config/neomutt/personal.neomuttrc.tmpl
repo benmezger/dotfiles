@@ -30,7 +30,7 @@ unset move # gmail handles that
 
 unvirtual-mailboxes *
 set virtual_spoolfile = yes
-set nm_default_url = "notmuch:///Users/seds/mail/personal"
+set nm_default_url = "notmuch://{{ .maildir }}/personal"
 virtual-mailboxes "unread" "notmuch://?query=tag:unread and tag:me"
 virtual-mailboxes "inbox" "notmuch://?query=tag:inbox"
 virtual-mailboxes "archives" "notmuch://?query=tag:archived"
