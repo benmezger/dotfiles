@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+export LC_ALL=C
+
+package_dir="$(chezmoi source-path)/.packages"
+
+native_packages="$(pacman -Qqen | sort)"
+# makepkg's split debug packages can't be installed by name from the AUR
+foreign_packages="$(pacman -Qqem | sed '/-debug$/d' | sort)"
+
+printf '%s\n' "$native_packages" > "$package_dir/Pacfile"
+printf '%s\n' "$foreign_packages" > "$package_dir/Aurfile"
+
+git -C "$package_dir" --no-pager diff --stat -- Pacfile Aurfile

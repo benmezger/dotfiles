@@ -12,6 +12,14 @@ if [[ ${OSTYPE} == darwin* ]]; then
 elif [[ -f /etc/arch-release ]]; then
     echo "Updating Arch Linux packages"
     sudo pacman -Syyu --noconfirm
+
+    if command -v paru >/dev/null; then
+        echo "Updating AUR and PKGBUILD repo packages"
+        paru -Syu --mode=aur,pkgbuilds
+    fi
+
+    echo "Dumping package lists"
+    "$HOME"/.bin/dump-packages
 fi
 
 $HOME/.bin/update-emacs
