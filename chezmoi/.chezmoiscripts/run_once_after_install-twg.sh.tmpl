@@ -1,0 +1,12 @@
+{{- if .workconf -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if command -v twg >/dev/null || [ -x "$HOME/.local/bin/twg" ]; then
+    exit 0
+fi
+
+echo "Installing twg"
+curl -fsSL --retry 2 https://teamwork-graph.atlassian.com/cli/install | bash -s -- --plugin claude-code
+{{- end }}
