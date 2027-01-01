@@ -132,7 +132,9 @@
     enabled = check_encrypted_files
 [help]
     autocorrect = 1
+{{- if and .secrets .workconf }}
 [includeIf "gitdir:~/workspace/{{ onepasswordRead (join "/" (list .onepassword.work_env "work_dir")) }}/"]
     path = ~/workspace/{{ onepasswordRead (join "/" (list .onepassword.work_env "work_dir")) }}/.gitconfig
+{{- end }}
 [rebase]
     updateRefs = true
