@@ -249,6 +249,7 @@
   :general
   (my/leader-keys
     "g s" '(magit-status :which-key "git status")
+    "g r" '(my/magit-status-repository :which-key "git status repo")
     "g g" '(consult-git-grep :which-key "git grep")
     "g b" '(magit-blame-addition :which-key "git blame buffer")
     "g w l" '(magit-wip-log :which-key "magit wip log")
@@ -259,6 +260,8 @@
   (magit-save-repository-buffers nil)
   (magit-refresh-status-buffer nil)
   (git-commit-summary-max-length 50)
+  (magit-repository-directories '(("~/workspace/" . 1)
+                                  ("~/workspace/ah/" . 2)))
   :config
   (remove-hook 'server-switch-hook 'magit-commit-diff)
   (remove-hook 'with-editor-filter-visit-hook 'magit-commit-diff)
@@ -266,7 +269,13 @@
   ;; Plant a placeholder so forge's transient-insert-suffix can find it.
   (transient-append-suffix 'magit-dispatch "!"
     '("o" "" ignore))
-  (magit-wip-mode))
+  (magit-wip-mode)
+
+  (defun my/magit-status-repository ()
+    "Pick a repository from `magit-repository-directories' and open it in magit."
+    (interactive)
+    (let ((current-prefix-arg '(4)))
+      (call-interactively #'magit-status))))
 
 (use-package pyenv-mode
   :straight t
