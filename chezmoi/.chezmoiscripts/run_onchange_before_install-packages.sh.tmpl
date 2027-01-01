@@ -1,26 +1,26 @@
 {{- if not .minimal -}}
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env sh
-# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+# Brewfile hash: {{ include ".packages/Brewfile" | sha256sum }}
 # workconf: {{ .workconf }}
 
 set -eu
 
 echo "Installing Brewfile packages"
-HOMEBREW_WORKCONF={{ .workconf }} brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
+HOMEBREW_WORKCONF={{ .workconf }} brew bundle --file={{ joinPath .chezmoi.sourceDir ".packages/Brewfile" | quote }}
 {{- else if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
 #!/usr/bin/env sh
-# Pacfile hash: {{ include "Pacfile" | sha256sum }}
-# Aurfile hash: {{ include "Aurfile" | sha256sum }}
+# Pacfile hash: {{ include ".packages/Pacfile" | sha256sum }}
+# Aurfile hash: {{ include ".packages/Aurfile" | sha256sum }}
 
 set -eu
 
 echo "Installing Pacfile packages"
-sudo pacman -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir "Pacfile" | quote }}
+sudo pacman -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir ".packages/Pacfile" | quote }}
 
 if command -v paru >/dev/null; then
     echo "Installing Aurfile packages"
-    paru -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir "Aurfile" | quote }}
+    paru -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir ".packages/Aurfile" | quote }}
 fi
 {{- end }}
 {{- end }}

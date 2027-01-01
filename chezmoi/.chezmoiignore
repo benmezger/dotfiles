@@ -1,5 +1,3 @@
-{{ template "ignore_global.tmpl" . }}
-
 {{- if .minimal }}
 {{ template "ignore_minimal.tmpl" . }}
 {{- end }}
