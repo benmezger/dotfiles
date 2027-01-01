@@ -1749,3 +1749,19 @@ since circe-display passes the plist as a single wrapped list."
     "TAB u"   '(tab-bar-undo-close-tab :which-key "undo close tab"))
   :config
   (tab-bar-mode 1))
+
+(use-package request)
+(use-package emojify)
+
+(use-package org-social
+  :requires general
+  :general
+  (my/leader-keys
+    "n s"   '(:ignore t :which-key "social")
+    "n s t" '(org-social-timeline :which-key "timeline")
+    "n s n" '(org-social-new-post :which-key "new post")
+    "n s r" '(org-social-new-reply :which-key "new reply"))
+  :config
+  (setq org-social-file (expand-file-name "refs/social.org" org-directory))
+  (setq org-social-relay "https://relay.org-social.org/")
+  (setq org-social-my-public-url "https://seds.nl/social.org"))
