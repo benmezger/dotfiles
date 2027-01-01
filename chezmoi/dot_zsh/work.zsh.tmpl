@@ -4,7 +4,7 @@ _workdir="{{ onepasswordRead (join "/" (list .onepassword.work_env "work_dir")) 
 
 alias work="cd $WORKSPACE/${_workdir}"
 
-export KUBECONFIG="~/.kube/${_workdir}/config"
+export KUBECONFIG="$HOME/.kube/${_workdir}/config"
 export GH_ENTERPRISE_TOKEN="{{ onepasswordRead (join "/" (list .onepassword.work_env "gh_token")) }}"
 
 # Artifactory
