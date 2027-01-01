@@ -1,6 +1,7 @@
+#!/usr/bin/env sh
+
 {{- if not .minimal -}}
 {{- if eq .chezmoi.os "darwin" -}}
-#!/usr/bin/env sh
 # Brewfile hash: {{ include ".packages/Brewfile" | sha256sum }}
 # workconf: {{ .workconf }}
 
@@ -9,7 +10,6 @@ set -eu
 echo "Installing Brewfile packages"
 HOMEBREW_WORKCONF={{ .workconf }} brew bundle --file={{ joinPath .chezmoi.sourceDir ".packages/Brewfile" | quote }}
 {{- else if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
-#!/usr/bin/env sh
 # Pacfile hash: {{ include ".packages/Pacfile" | sha256sum }}
 
 set -eu
