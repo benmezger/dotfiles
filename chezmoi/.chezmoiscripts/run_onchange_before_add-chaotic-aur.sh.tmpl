@@ -1,6 +1,5 @@
+{{- if and (not .minimal) (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") (lookPath "pacman") -}}
 #!/usr/bin/env sh
-
-{{ if and (not .minimal) (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") (lookPath "pacman") -}}
 
 # Runs before install-packages (alphabetical order), as Pacfile has chaotic-aur packages
 # https://aur.chaotic.cx/docs
