@@ -59,7 +59,7 @@
  ("magit-popup" . "d8585fa39f88956963d877b921322530257ba9f5")
  ("map" . "d0aac540461a2ed0e6f9e83de68a819d1a0db8c1")
  ("marginalia" . "f0dfc9e64b100bec3e7a2e08c8d4c7a067a3dd9b")
- ("markdown-mode" . "48bdb64c512d7d37e829b9a883fd91b3ec499727")
+ ("markdown-mode" . "3721a84cf530caa9b6f27fce050ea1384027bac8")
  ("mcp.el" . "8ecabce10c587df514da08a5082e66d3dbcb2856")
  ("melpa" . "68e293b93769ecc815d9b1d2208cc6cd98b4522a")
  ("nerd-icons.el" . "760ea462e5edd431ec530e4d3a6abb7a4e05f95b")
