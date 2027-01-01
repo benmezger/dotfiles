@@ -1734,6 +1734,7 @@ since circe-display passes the plist as a single wrapped list."
     "TAB"     '(:ignore t :which-key "tabs")
     "TAB TAB" '(tab-bar-switch-to-tab :which-key "switch tab")
     "TAB d"   '(tab-bar-close-tab :which-key "close tab")
-    "TAB k"   '(tab-bar-close-tab-by-name :which-key "close tab by name"))
+    "TAB k"   '(tab-bar-close-tab-by-name :which-key "close tab by name")
+    "TAB u"   '(tab-bar-undo-close-tab :which-key "undo close tab"))
   :config
   (tab-bar-mode 1))
