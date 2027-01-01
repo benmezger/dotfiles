@@ -1477,8 +1477,9 @@ since circe-display passes the plist as a single wrapped list."
       (switch-to-buffer choice)))
 
   (defun my/irc ()
-    "Connect to IRC"
+    "Connect to IRC in its own tab"
     (interactive)
+    (tab-bar-switch-to-tab "irc")
     (circe "soju"))
 
   (defun my/irc-admin ()
