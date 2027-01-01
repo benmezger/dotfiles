@@ -1,0 +1,29 @@
+#!/usr/bin/env zsh
+
+setopt ERR_EXIT      # set -e
+setopt NO_UNSET      # set -u
+setopt PIPE_FAIL     # set -o pipefail
+
+{{ if eq .chezmoi.os "darwin" -}}
+echo "Updating OSX packages"
+brew update && brew upgrade --no-ask && brew cleanup
+{{- else if lookPath "pacman" -}}
+echo "Updating Arch Linux packages"
+sudo pacman -Syyu --noconfirm
+
+if command -v paru >/dev/null; then
+    echo "Updating AUR and PKGBUILD repo packages"
+    paru -Syu --mode=aur,pkgbuilds
+fi
+
+echo "Dumping package lists"
+"$HOME"/.bin/dump-packages
+{{- end }}
+
+$HOME/.bin/update-emacs
+
+echo "Updating ZSH"
+zsh $HOME/.antidote/antidote update
+
+echo "Updating Tmux"
+"$HOME"/.tmux/plugins/tpm/bin/update_plugins all
