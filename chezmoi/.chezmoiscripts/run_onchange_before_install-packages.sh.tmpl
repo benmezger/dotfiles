@@ -1,0 +1,25 @@
+{{- if not .minimal -}}
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env sh
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+
+set -eu
+
+echo "Installing Brewfile packages"
+brew bundle --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
+{{- else if and (eq .chezmoi.os "linux") (lookPath "pacman") -}}
+#!/usr/bin/env sh
+# Pacfile hash: {{ include "Pacfile" | sha256sum }}
+# Aurfile hash: {{ include "Aurfile" | sha256sum }}
+
+set -eu
+
+echo "Installing Pacfile packages"
+sudo pacman -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir "Pacfile" | quote }}
+
+if command -v paru >/dev/null; then
+    echo "Installing Aurfile packages"
+    paru -S --needed --noconfirm - < {{ joinPath .chezmoi.sourceDir "Aurfile" | quote }}
+fi
+{{- end }}
+{{- end }}

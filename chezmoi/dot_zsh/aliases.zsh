@@ -69,7 +69,6 @@ emacs="emacsclient -n -c"
 alias grep='grep --color=auto'
 
 if (( $+commands[brew] )); then
-    brewfile() {cd $HOME/dotfiles && brew bundle "$1" }
     alias tailf="tail -f"
 fi
 
