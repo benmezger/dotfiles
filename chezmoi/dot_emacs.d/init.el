@@ -609,7 +609,6 @@
     "RET" #'my/org-ret)
   (my/leader-keys
     "n a" '(org-agenda :which-key "agenda")
-    "n c" '(org-capture :which-key "capture")
     "n l" '(org-store-link :which-key "store link")
     "n i" '(my/org-insert-link-dwim :which-key "insert link")
     "n f" '(my/org-find-file :which-key "find file")
@@ -744,7 +743,10 @@
 
 (use-package org-capture
   :straight nil
-  :defer t
+  :requires general
+  :general
+  (my/leader-keys
+    "n c" '(org-capture :which-key "capture"))
   :config
   (let ((capture-dir (concat user-emacs-directory "org-captures/")))
     (setq org-capture-templates
