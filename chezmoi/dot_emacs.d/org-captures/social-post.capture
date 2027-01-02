@@ -1,0 +1,10 @@
+* %<%FT%T%:z>
+:PROPERTIES:
+:LANG: %^{Language|en|pt|nl}
+:TAGS: %^{Tags (space-separated)}
+:VISIBILITY: %^{Visibility|public|mention}
+:MOOD: %^{Mood||😊|❤|🚀|👍|⭐|🤔|😂|😢}
+:CLIENT: org-capture
+:END:
+
+%?
