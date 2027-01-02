@@ -615,6 +615,7 @@
     "n f" '(my/org-find-file :which-key "find file")
     "n t" '(org-todo-list :which-key "todo list")
     "n v" '(my/org-open-cv :which-key "cv")
+    "n s o" '(my/org-open-social :which-key "open social.org")
     "n w" '(:ignore t :which-key "work")
     "n w o" '(my/org-open-work-notes :which-key "open work notes")
     "n r f" '(org-roam-node-find :which-key "find node")
@@ -705,6 +706,11 @@
     "Open the org CV file."
     (interactive)
     (my/org-find-file "cv/cv.org"))
+
+  (defun my/org-open-social ()
+    "Open the Org Social feed file."
+    (interactive)
+    (my/org-find-file "refs/social.org"))
 
   (defun my/org-open-work-notes ()
     "Open the work notes file."
