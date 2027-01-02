@@ -717,29 +717,6 @@
     (interactive)
     (my/org-find-file "work/ah.org.gpg"))
 
-  (let ((capture-dir (concat user-emacs-directory "org-captures/")))
-    (setq org-capture-templates
-      `(("c" "Code" entry (file ,(concat org-directory "refs/code.org"))
-          (file ,(concat capture-dir "code-snippet.capture")))
-         ("i" "Inbox" entry (file+olp+datetree ,(concat org-directory "refs/inbox.org.gpg"))
-           (file ,(concat capture-dir "inbox-snippet.capture")))
-         ("s" "Social post" entry (file+headline ,(concat org-directory "refs/social.org") "Posts")
-           (file ,(concat capture-dir "social-post.capture"))
-           :empty-lines-before 1)
-         ("b" "Blog post" entry (file+olp ,(concat org-directory "refs/blog.org") "Posts")
-           (file ,(concat capture-dir "blog-post.capture")))
-         ("n" "Note" entry (file+olp ,(concat org-directory "refs/notes.org.gpg") "Inbox")
-           "* %?\nEntered on %U\n  %i\n  %a")
-         ("t" "Todo" entry (file ,(concat org-directory "refs/todos.org.gpg"))
-           "* TODO %?\n %i\n  %a")
-         ("r" "Register new book" entry (file+olp ,(concat org-directory "refs/notes.org.gpg") "Books")
-           (file ,(concat capture-dir "new-book.capture")))
-         ("d" "Decision note" entry (file ,(concat org-directory "refs/decisions.org.gpg"))
-           (file ,(concat capture-dir "decision.capture")))
-         ("w" "Work TODO" entry (file+olp ,(concat org-directory "work/ah.org.gpg") "Tasks")
-           (file ,(concat capture-dir "work-todo.capture"))))))
-
-
   (defun my/org-insert-link-dwim ()
     "Like `org-insert-link' but with personal dwim preferences."
     (interactive)
@@ -764,6 +741,32 @@
                                              (point-max))
                                  'title))))))))
         (t (call-interactively 'org-insert-link))))))
+
+(use-package org-capture
+  :straight nil
+  :defer t
+  :config
+  (let ((capture-dir (concat user-emacs-directory "org-captures/")))
+    (setq org-capture-templates
+      `(("c" "Code" entry (file ,(concat org-directory "refs/code.org"))
+          (file ,(concat capture-dir "code-snippet.capture")))
+         ("i" "Inbox" entry (file+olp+datetree ,(concat org-directory "refs/inbox.org.gpg"))
+           (file ,(concat capture-dir "inbox-snippet.capture")))
+         ("s" "Social post" entry (file+headline ,(concat org-directory "refs/social.org") "Posts")
+           (file ,(concat capture-dir "social-post.capture"))
+           :empty-lines-before 1)
+         ("b" "Blog post" entry (file+olp ,(concat org-directory "refs/blog.org") "Posts")
+           (file ,(concat capture-dir "blog-post.capture")))
+         ("n" "Note" entry (file+olp ,(concat org-directory "refs/notes.org.gpg") "Inbox")
+           "* %?\nEntered on %U\n  %i\n  %a")
+         ("t" "Todo" entry (file ,(concat org-directory "refs/todos.org.gpg"))
+           "* TODO %?\n %i\n  %a")
+         ("r" "Register new book" entry (file+olp ,(concat org-directory "refs/notes.org.gpg") "Books")
+           (file ,(concat capture-dir "new-book.capture")))
+         ("d" "Decision note" entry (file ,(concat org-directory "refs/decisions.org.gpg"))
+           (file ,(concat capture-dir "decision.capture")))
+         ("w" "Work TODO" entry (file+olp ,(concat org-directory "work/ah.org.gpg") "Tasks")
+           (file ,(concat capture-dir "work-todo.capture")))))))
 
 (use-package gnuplot
   :straight t
